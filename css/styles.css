@@ -1,104 +1,231 @@
-/* Minimal reset */
+/* Sansa regular */
+@font-face {
+  font-family: "Sansa";
+  src: url("../assets/fonts/Sansa/SansaSDTT-Normal.woff2") format("woff2"),
+    url("../assets/fonts/Sansa/Sansa/SansaSDTT-Normal.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Sansa bold */
+@font-face {
+  font-family: "Sansa";
+  src: url("../assets/fonts/Sansa/SansaSDTT-Bold.woff2") format("woff2"),
+    url("../assets/fonts/Sansa/Sansa/SansaSDTT-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 :root {
+  --primary-color: #2a295c;
+  --heading-line-color: #ee0000;
+  --title-color: #ffffff;
+  --bg-section: #ffffff;
+  --bg-container: #2a295c;
+  --color-accent: #ee0000; /* Sodexo Red */
+  --color-text: #ffffff; /* Sodexo Red */
+  --title-font-size: 34px;
+  --category-font-size: 26px;
+  --link-font-size: 20px;
+  --text-font-size: 20px;
+
   --bg: #f7fbff;
   --accent: #2563eb;
-  --text: #0f172a; 
+  --text: #0f172a;
   --muted: #64748b;
   --max-width: 1100px;
+
+  --bg-dark: #0f172a; /* Slate-900 */
+  --bg-card: #1e293b; /* Slate-800 */
+  --color-accent: #ef4444; /* Sodexo Red */
+  --color-text-main: #ffffff;
+  --color-text-subtle: #cbd5e1; /* Slate-300 */
+  --color-border: rgba(100, 116, 139, 0.5); /* Slate-500 with opacity */
 }
 html,
 body {
-  height: 100%;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue",
-    Arial, sans-serif;
-  color: var(--text);
-  background: var(--bg);
+  /* height: 100%; */
+  font-family: "Sansa", Verdana, sans-serif, Arial;
+  color: var(--title-color);
+  background: var(--primary-color);
 }
+
 .container {
-  max-width: var(--max-width);
+  width: 100%;
+  /* max-width: 1280px; */
   margin: 0 auto;
-  padding: 0 1rem;
+  /* box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2),
+    0 10px 10px -5px rgba(0, 0, 0, 0.08); shadow-2xl */
+  padding: 2.5rem;
+  background-color: var(--bg-dark);
+  /* border: 1px solid #334155; border-slate-700 */
 }
 
-.site-header {
-  background: #fff;
-  border-bottom: 1px solid rgba(16, 24, 40, 0.06);
-}
-.site-header .container {
+/*
+         * ==============================
+         * 2. HEADER
+         * ==============================
+         */
+.header {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  padding: 1rem 0;
-}
-.logo {
-  font-weight: 700;
-  color: var(--text);
-  text-decoration: none;
-}
-.nav a {
-  margin-left: 1rem;
-  color: var(--muted);
-  text-decoration: none;
-}
-.nav a:hover {
-  color: var(--text);
+  align-items: flex-start;
+  /* margin-bottom: 2rem; */
+  padding-bottom: 1rem;
+  /* border-bottom: 1px solid var(--color-border); */
 }
 
-.hero {
-  background: linear-gradient(135deg, #eaf2ff 0%, #fff 100%);
-  padding: 4rem 0;
-}
-.hero h1 {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  margin-bottom: 0.5rem;
-}
-.hero p {
-  color: var(--muted);
+.header-title-group {
+  /* width: 100%; */
   margin-bottom: 1rem;
 }
-.btn {
-  display: inline-block;
-  background: var(--accent);
-  color: #fff;
-  padding: 0.6rem 1rem;
-  border-radius: 6px;
+
+.header-title {
+  font-size: var(--title-font-size); /* text-3xl */
+  font-weight: 700;
+}
+
+.header-title-sodexo {
+  color: var(--color-accent);
+}
+
+.header-title-text {
+  margin-left: 0.5rem;
+}
+
+.header-description {
+  color: var(--color-text-subtle);
+  font-size: 0.875rem; /* text-sm */
+  line-height: 1.6;
+  /* md:w-1/3 approximation */
+  max-width: 500px; 
+  /* width: 100%; */
+}
+
+/* Responsive Header for Desktop */
+@media (min-width: 768px) {
+  .header {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .header-title-group {
+    margin-bottom: 0;
+  }
+}
+
+/*
+         * ==============================
+         * 3. APPLICATION GRID
+         * ==============================
+         */
+.main-content {
+  background-color: var(--title-color);
+  border-radius: 5px;
+  padding: 1.5rem; /* p-6 */
+  color: var(--primary-color);
+  /* width: 800px !important; */
+  max-width: 1300px !important;
+  margin: auto;
+}
+
+.app-grid {
+  /* using grid  */
+  /* display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem; */
+
+  /* using flex */
+  display: flex;
+  /* Stack columns vertically for mobile */
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Responsive Grid for Desktop (3 columns) */
+@media (min-width: 768px) {
+  .app-grid {
+    /* grid-template-columns: repeat(3, 1fr);
+    gap: 3rem; */
+
+    flex-direction: row;
+    gap: 3rem;
+    /* margin-bottom: 30px; */
+  }
+
+  /* Make sure each section takes an equal width (3 columns) */
+  .app-grid section {
+    flex: 1;
+  }
+}
+
+/*
+         * ==============================
+         * 4. CATEGORIES AND LINKS
+         * ==============================
+         */
+.category-heading {
+  color: var(--primary-color);
+  font-size: var(--category-font-size); /* text-xl */
+  font-weight: 600;
+  margin-bottom: 0.75rem; /* mb-3 */
+  margin-top: 1.5rem; /* mt-6 */
+}
+
+/* Remove top margin for the first heading in each column */
+.app-grid section .category-heading:first-of-type {
+  margin-top: 0;
+}
+
+/* Red Marker Pseudo-element */
+.category-heading::before {
+  content: "—";
+  color: var(--heading-line-color);
+  margin-right: 0.5rem;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* space-y-2 */
+}
+
+.app-link {
+  /* color: var(--color-text-subtle); */
   text-decoration: none;
+  font-size: var(--link-font-size); /* text-base */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.2s;
+}
+.app-link img{
+  width: 15px;
+  height: 15px;
 }
 
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
-  padding: 2rem 0;
-}
-.features article {
-  background: #fff;
-  padding: 1rem;
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.04);
-}
-.features h2 {
-  margin-bottom: 0.5rem;
-}
+/* .app-link:hover {
+  color: var(--color-text-main);
+} */
 
-.site-footer {
-  background: #fff;
-  border-top: 1px solid rgba(16, 24, 40, 0.06);
-  padding: 1rem 0;
-  color: var(--muted);
-  text-align: center;
-}
-
-@media (max-width: 700px) {
-  .nav {
-    display: none;
-  }
-  .hero {
-    padding: 3rem 0;
-  }
+/* External Link Icon (Inline SVG for Pure CSS/HTML approach) */
+.link-icon-svg {
+  display: inline-block;
+  vertical-align: middle;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-left: 0.3rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
